@@ -4,6 +4,7 @@ All notable changes to this package are documented here. Versions follow the `la
 
 ## Unreleased
 
+- Add the default feature `mysql` (`laravel-rust/database-mysql`) so the crate builds on its own; apps on another driver use `default-features = false`. CI now runs `cargo build` and `cargo build --features menu`.
 - The optional `csgt-menu` dependency (feature `menu`) is now a git dependency on `softlogic-gt/menu-rust` (`main`) instead of a path dependency; in the meta workspace a `[patch]` points it at the local checkout.
 - Repository created from the csgt package template.
 - Add the migrations (one per table, final 8.x shape, `users.active`) and the models `Role`, `RoleModulePermission`, `UserRole`, `Module`, `Permission`, `ModulePermission` ([ADR 0003](docs/decisions/0003-schema-strategy.md)).
