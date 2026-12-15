@@ -1,0 +1,802 @@
+{
+    "case": "seeders",
+    "upstream": "csgt/cancerbero",
+    "version": "v8.1.0",
+    "php": "8.3.37",
+    "output": {
+        "sections": [
+            [
+                "Inicio",
+                "Inicio",
+                "index",
+                1000,
+                "fa fa-home",
+                null,
+                [
+                    "index"
+                ],
+                "index"
+            ],
+            [
+                "Catálogos",
+                "",
+                "catalogs",
+                2000,
+                "fa fa-book",
+                null,
+                [],
+                "index"
+            ],
+            [
+                "Usuarios",
+                "Catálogos - Usuarios",
+                "catalogs.users",
+                100,
+                "fa fa-users",
+                "catalogs",
+                [
+                    "index",
+                    "create",
+                    "store",
+                    "edit",
+                    "update",
+                    "destroy",
+                    "data",
+                    "detail"
+                ],
+                "index"
+            ],
+            [
+                "Roles",
+                "Catálogos - Roles",
+                "catalogs.roles",
+                200,
+                "fa fa-key",
+                "catalogs",
+                [
+                    "index",
+                    "create",
+                    "store",
+                    "edit",
+                    "update",
+                    "destroy",
+                    "data",
+                    "detail"
+                ],
+                "index"
+            ],
+            [
+                "Reportes",
+                "",
+                "reports",
+                3000,
+                "fa fa-chart-bar",
+                null,
+                [],
+                "index"
+            ],
+            [
+                "Ventas",
+                "Reportes - Ventas",
+                "reports.sales",
+                100,
+                "fa fa-money-bill",
+                "reports",
+                [
+                    "index",
+                    "store"
+                ],
+                "index"
+            ],
+            [
+                "Exportar",
+                "Reportes - Exportar",
+                "reports.export",
+                200,
+                null,
+                "reports",
+                [
+                    "index",
+                    "export"
+                ],
+                "export"
+            ],
+            [
+                "Más",
+                "",
+                "reports.more",
+                250,
+                null,
+                "reports",
+                [],
+                "index"
+            ],
+            [
+                "Historial",
+                "Reportes - Historial",
+                "reports.history",
+                10,
+                "fa fa-history",
+                "reports.more",
+                [
+                    "index"
+                ],
+                "index"
+            ],
+            [
+                "Bitácora",
+                "Bitácora",
+                "audit",
+                4000,
+                null,
+                null,
+                [
+                    "index"
+                ],
+                0
+            ]
+        ],
+        "after_database": {
+            "modules": [
+                {
+                    "name": "audit",
+                    "description": "Bitácora"
+                },
+                {
+                    "name": "catalogs.roles",
+                    "description": "Catálogos - Roles"
+                },
+                {
+                    "name": "catalogs.users",
+                    "description": "Catálogos - Usuarios"
+                },
+                {
+                    "name": "index",
+                    "description": "Inicio"
+                },
+                {
+                    "name": "reports.export",
+                    "description": "Reportes - Exportar"
+                },
+                {
+                    "name": "reports.history",
+                    "description": "Reportes - Historial"
+                },
+                {
+                    "name": "reports.sales",
+                    "description": "Reportes - Ventas"
+                }
+            ],
+            "permissions": [
+                {
+                    "name": "create",
+                    "parent": null,
+                    "description": "Crear"
+                },
+                {
+                    "name": "data",
+                    "parent": "index",
+                    "description": "Obtener datos"
+                },
+                {
+                    "name": "destroy",
+                    "parent": null,
+                    "description": "Borrar"
+                },
+                {
+                    "name": "detail",
+                    "parent": "edit",
+                    "description": "Obtener datos edición"
+                },
+                {
+                    "name": "edit",
+                    "parent": null,
+                    "description": "Editar"
+                },
+                {
+                    "name": "index",
+                    "parent": null,
+                    "description": "Ver"
+                },
+                {
+                    "name": "show",
+                    "parent": null,
+                    "description": "Información"
+                },
+                {
+                    "name": "store",
+                    "parent": "create",
+                    "description": "Guardar"
+                },
+                {
+                    "name": "update",
+                    "parent": "edit",
+                    "description": "Actualizar"
+                }
+            ],
+            "module_permissions": [
+                {
+                    "name": "audit.index"
+                },
+                {
+                    "name": "catalogs.roles.create"
+                },
+                {
+                    "name": "catalogs.roles.data"
+                },
+                {
+                    "name": "catalogs.roles.destroy"
+                },
+                {
+                    "name": "catalogs.roles.detail"
+                },
+                {
+                    "name": "catalogs.roles.edit"
+                },
+                {
+                    "name": "catalogs.roles.index"
+                },
+                {
+                    "name": "catalogs.roles.store"
+                },
+                {
+                    "name": "catalogs.roles.update"
+                },
+                {
+                    "name": "catalogs.users.create"
+                },
+                {
+                    "name": "catalogs.users.data"
+                },
+                {
+                    "name": "catalogs.users.destroy"
+                },
+                {
+                    "name": "catalogs.users.detail"
+                },
+                {
+                    "name": "catalogs.users.edit"
+                },
+                {
+                    "name": "catalogs.users.index"
+                },
+                {
+                    "name": "catalogs.users.store"
+                },
+                {
+                    "name": "catalogs.users.update"
+                },
+                {
+                    "name": "index.index"
+                },
+                {
+                    "name": "reports.export.export"
+                },
+                {
+                    "name": "reports.export.index"
+                },
+                {
+                    "name": "reports.history.index"
+                },
+                {
+                    "name": "reports.sales.index"
+                },
+                {
+                    "name": "reports.sales.store"
+                }
+            ],
+            "menus": [
+                {
+                    "id": 1,
+                    "name": "Inicio",
+                    "order": 1000,
+                    "parent_route": null,
+                    "route": "index.index",
+                    "icon": "fa fa-home",
+                    "has_children": 0,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 2,
+                    "name": "Catálogos",
+                    "order": 2000,
+                    "parent_route": null,
+                    "route": "catalogs",
+                    "icon": "fa fa-book",
+                    "has_children": 1,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 3,
+                    "name": "Usuarios",
+                    "order": 100,
+                    "parent_route": "catalogs",
+                    "route": "catalogs.users.index",
+                    "icon": "fa fa-users",
+                    "has_children": 0,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 4,
+                    "name": "Roles",
+                    "order": 200,
+                    "parent_route": "catalogs",
+                    "route": "catalogs.roles.index",
+                    "icon": "fa fa-key",
+                    "has_children": 0,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 5,
+                    "name": "Reportes",
+                    "order": 3000,
+                    "parent_route": null,
+                    "route": "reports",
+                    "icon": "fa fa-chart-bar",
+                    "has_children": 1,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 6,
+                    "name": "Ventas",
+                    "order": 100,
+                    "parent_route": "reports",
+                    "route": "reports.sales.index",
+                    "icon": "fa fa-money-bill",
+                    "has_children": 0,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 7,
+                    "name": "Exportar",
+                    "order": 200,
+                    "parent_route": "reports",
+                    "route": "reports.export.export",
+                    "icon": null,
+                    "has_children": 0,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 8,
+                    "name": "Más",
+                    "order": 250,
+                    "parent_route": "reports",
+                    "route": "reports.more",
+                    "icon": null,
+                    "has_children": 1,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 9,
+                    "name": "Historial",
+                    "order": 10,
+                    "parent_route": "reports.more",
+                    "route": "reports.history.index",
+                    "icon": "fa fa-history",
+                    "has_children": 0,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                }
+            ],
+            "role_module_permissions": [
+                {
+                    "role_id": 2,
+                    "module_permission": "catalogs.users.index",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "stale.index",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                }
+            ]
+        },
+        "after_god": {
+            "modules": [
+                {
+                    "name": "audit",
+                    "description": "Bitácora"
+                },
+                {
+                    "name": "catalogs.roles",
+                    "description": "Catálogos - Roles"
+                },
+                {
+                    "name": "catalogs.users",
+                    "description": "Catálogos - Usuarios"
+                },
+                {
+                    "name": "index",
+                    "description": "Inicio"
+                },
+                {
+                    "name": "reports.export",
+                    "description": "Reportes - Exportar"
+                },
+                {
+                    "name": "reports.history",
+                    "description": "Reportes - Historial"
+                },
+                {
+                    "name": "reports.sales",
+                    "description": "Reportes - Ventas"
+                }
+            ],
+            "permissions": [
+                {
+                    "name": "create",
+                    "parent": null,
+                    "description": "Crear"
+                },
+                {
+                    "name": "data",
+                    "parent": "index",
+                    "description": "Obtener datos"
+                },
+                {
+                    "name": "destroy",
+                    "parent": null,
+                    "description": "Borrar"
+                },
+                {
+                    "name": "detail",
+                    "parent": "edit",
+                    "description": "Obtener datos edición"
+                },
+                {
+                    "name": "edit",
+                    "parent": null,
+                    "description": "Editar"
+                },
+                {
+                    "name": "index",
+                    "parent": null,
+                    "description": "Ver"
+                },
+                {
+                    "name": "show",
+                    "parent": null,
+                    "description": "Información"
+                },
+                {
+                    "name": "store",
+                    "parent": "create",
+                    "description": "Guardar"
+                },
+                {
+                    "name": "update",
+                    "parent": "edit",
+                    "description": "Actualizar"
+                }
+            ],
+            "module_permissions": [
+                {
+                    "name": "audit.index"
+                },
+                {
+                    "name": "catalogs.roles.create"
+                },
+                {
+                    "name": "catalogs.roles.data"
+                },
+                {
+                    "name": "catalogs.roles.destroy"
+                },
+                {
+                    "name": "catalogs.roles.detail"
+                },
+                {
+                    "name": "catalogs.roles.edit"
+                },
+                {
+                    "name": "catalogs.roles.index"
+                },
+                {
+                    "name": "catalogs.roles.store"
+                },
+                {
+                    "name": "catalogs.roles.update"
+                },
+                {
+                    "name": "catalogs.users.create"
+                },
+                {
+                    "name": "catalogs.users.data"
+                },
+                {
+                    "name": "catalogs.users.destroy"
+                },
+                {
+                    "name": "catalogs.users.detail"
+                },
+                {
+                    "name": "catalogs.users.edit"
+                },
+                {
+                    "name": "catalogs.users.index"
+                },
+                {
+                    "name": "catalogs.users.store"
+                },
+                {
+                    "name": "catalogs.users.update"
+                },
+                {
+                    "name": "index.index"
+                },
+                {
+                    "name": "reports.export.export"
+                },
+                {
+                    "name": "reports.export.index"
+                },
+                {
+                    "name": "reports.history.index"
+                },
+                {
+                    "name": "reports.sales.index"
+                },
+                {
+                    "name": "reports.sales.store"
+                }
+            ],
+            "menus": [
+                {
+                    "id": 1,
+                    "name": "Inicio",
+                    "order": 1000,
+                    "parent_route": null,
+                    "route": "index.index",
+                    "icon": "fa fa-home",
+                    "has_children": 0,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 2,
+                    "name": "Catálogos",
+                    "order": 2000,
+                    "parent_route": null,
+                    "route": "catalogs",
+                    "icon": "fa fa-book",
+                    "has_children": 1,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 3,
+                    "name": "Usuarios",
+                    "order": 100,
+                    "parent_route": "catalogs",
+                    "route": "catalogs.users.index",
+                    "icon": "fa fa-users",
+                    "has_children": 0,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 4,
+                    "name": "Roles",
+                    "order": 200,
+                    "parent_route": "catalogs",
+                    "route": "catalogs.roles.index",
+                    "icon": "fa fa-key",
+                    "has_children": 0,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 5,
+                    "name": "Reportes",
+                    "order": 3000,
+                    "parent_route": null,
+                    "route": "reports",
+                    "icon": "fa fa-chart-bar",
+                    "has_children": 1,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 6,
+                    "name": "Ventas",
+                    "order": 100,
+                    "parent_route": "reports",
+                    "route": "reports.sales.index",
+                    "icon": "fa fa-money-bill",
+                    "has_children": 0,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 7,
+                    "name": "Exportar",
+                    "order": 200,
+                    "parent_route": "reports",
+                    "route": "reports.export.export",
+                    "icon": null,
+                    "has_children": 0,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 8,
+                    "name": "Más",
+                    "order": 250,
+                    "parent_route": "reports",
+                    "route": "reports.more",
+                    "icon": null,
+                    "has_children": 1,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "id": 9,
+                    "name": "Historial",
+                    "order": 10,
+                    "parent_route": "reports.more",
+                    "route": "reports.history.index",
+                    "icon": "fa fa-history",
+                    "has_children": 0,
+                    "created_at_set": true,
+                    "updated_at_set": true
+                }
+            ],
+            "role_module_permissions": [
+                {
+                    "role_id": 1,
+                    "module_permission": "audit.index",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.roles.create",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.roles.data",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.roles.destroy",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.roles.detail",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.roles.edit",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.roles.index",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.roles.store",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.roles.update",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.users.create",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.users.data",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.users.destroy",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.users.detail",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.users.edit",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.users.index",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 2,
+                    "module_permission": "catalogs.users.index",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.users.store",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "catalogs.users.update",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "index.index",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "reports.export.export",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "reports.export.index",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "reports.history.index",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "reports.sales.index",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                },
+                {
+                    "role_id": 1,
+                    "module_permission": "reports.sales.store",
+                    "created_at_set": true,
+                    "updated_at_set": true
+                }
+            ]
+        }
+    }
+}

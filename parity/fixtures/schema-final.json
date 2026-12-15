@@ -1,0 +1,621 @@
+{
+    "case": "schema-final",
+    "upstream": "csgt/cancerbero",
+    "version": "v8.1.0",
+    "php": "8.3.37",
+    "output": {
+        "modules": {
+            "columns": [
+                {
+                    "name": "name",
+                    "type": "varchar(50)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "description",
+                    "type": "varchar(50)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "PRIMARY",
+                    "unique": true,
+                    "columns": [
+                        "name"
+                    ]
+                }
+            ],
+            "foreign_keys": [],
+            "create": "CREATE TABLE `modules` (\n  `name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `description` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,\n  PRIMARY KEY (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "permissions": {
+            "columns": [
+                {
+                    "name": "name",
+                    "type": "varchar(50)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "parent",
+                    "type": "varchar(255)",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "description",
+                    "type": "varchar(50)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "PRIMARY",
+                    "unique": true,
+                    "columns": [
+                        "name"
+                    ]
+                }
+            ],
+            "foreign_keys": [],
+            "create": "CREATE TABLE `permissions` (\n  `name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `parent` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `description` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,\n  PRIMARY KEY (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "module_permissions": {
+            "columns": [
+                {
+                    "name": "name",
+                    "type": "varchar(255)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "PRIMARY",
+                    "unique": true,
+                    "columns": [
+                        "name"
+                    ]
+                }
+            ],
+            "foreign_keys": [],
+            "create": "CREATE TABLE `module_permissions` (\n  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\n  PRIMARY KEY (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "roles": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "bigint unsigned",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "auto_increment",
+                    "collation": null
+                },
+                {
+                    "name": "name",
+                    "type": "varchar(50)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "description",
+                    "type": "varchar(255)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "created_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "PRIMARY",
+                    "unique": true,
+                    "columns": [
+                        "id"
+                    ]
+                }
+            ],
+            "foreign_keys": [],
+            "create": "CREATE TABLE `roles` (\n  `id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `created_at` timestamp NULL DEFAULT NULL,\n  `updated_at` timestamp NULL DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "role_module_permissions": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "bigint unsigned",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "auto_increment",
+                    "collation": null
+                },
+                {
+                    "name": "role_id",
+                    "type": "bigint unsigned",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "module_permission",
+                    "type": "varchar(255)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "created_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "PRIMARY",
+                    "unique": true,
+                    "columns": [
+                        "id"
+                    ]
+                },
+                {
+                    "name": "role_module_permissions_role_id_foreign",
+                    "unique": false,
+                    "columns": [
+                        "role_id"
+                    ]
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "name": "role_module_permissions_role_id_foreign",
+                    "columns": [
+                        "role_id"
+                    ],
+                    "references": "roles(id)",
+                    "on_update": "NO ACTION",
+                    "on_delete": "NO ACTION"
+                }
+            ],
+            "create": "CREATE TABLE `role_module_permissions` (\n  `id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `role_id` bigint unsigned NOT NULL,\n  `module_permission` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `created_at` timestamp NULL DEFAULT NULL,\n  `updated_at` timestamp NULL DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `role_module_permissions_role_id_foreign` (`role_id`),\n  CONSTRAINT `role_module_permissions_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "user_roles": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "bigint unsigned",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "auto_increment",
+                    "collation": null
+                },
+                {
+                    "name": "user_id",
+                    "type": "bigint unsigned",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "role_id",
+                    "type": "bigint unsigned",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "created_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "PRIMARY",
+                    "unique": true,
+                    "columns": [
+                        "id"
+                    ]
+                },
+                {
+                    "name": "user_roles_role_id_foreign",
+                    "unique": false,
+                    "columns": [
+                        "role_id"
+                    ]
+                },
+                {
+                    "name": "user_roles_user_id_role_id_unique",
+                    "unique": true,
+                    "columns": [
+                        "user_id",
+                        "role_id"
+                    ]
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "name": "user_roles_role_id_foreign",
+                    "columns": [
+                        "role_id"
+                    ],
+                    "references": "roles(id)",
+                    "on_update": "CASCADE",
+                    "on_delete": "RESTRICT"
+                },
+                {
+                    "name": "user_roles_user_id_foreign",
+                    "columns": [
+                        "user_id"
+                    ],
+                    "references": "users(id)",
+                    "on_update": "CASCADE",
+                    "on_delete": "CASCADE"
+                }
+            ],
+            "create": "CREATE TABLE `user_roles` (\n  `id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `user_id` bigint unsigned NOT NULL,\n  `role_id` bigint unsigned NOT NULL,\n  `created_at` timestamp NULL DEFAULT NULL,\n  `updated_at` timestamp NULL DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `user_roles_user_id_role_id_unique` (`user_id`,`role_id`),\n  KEY `user_roles_role_id_foreign` (`role_id`),\n  CONSTRAINT `user_roles_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,\n  CONSTRAINT `user_roles_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "password_histories": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "bigint unsigned",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "auto_increment",
+                    "collation": null
+                },
+                {
+                    "name": "user_id",
+                    "type": "bigint unsigned",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "password",
+                    "type": "varchar(255)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "created_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "password_histories_user_id_foreign",
+                    "unique": false,
+                    "columns": [
+                        "user_id"
+                    ]
+                },
+                {
+                    "name": "PRIMARY",
+                    "unique": true,
+                    "columns": [
+                        "id"
+                    ]
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "name": "password_histories_user_id_foreign",
+                    "columns": [
+                        "user_id"
+                    ],
+                    "references": "users(id)",
+                    "on_update": "NO ACTION",
+                    "on_delete": "NO ACTION"
+                }
+            ],
+            "create": "CREATE TABLE `password_histories` (\n  `id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `user_id` bigint unsigned NOT NULL,\n  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `created_at` timestamp NULL DEFAULT NULL,\n  `updated_at` timestamp NULL DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `password_histories_user_id_foreign` (`user_id`),\n  CONSTRAINT `password_histories_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "menus": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "bigint unsigned",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "auto_increment",
+                    "collation": null
+                },
+                {
+                    "name": "name",
+                    "type": "varchar(255)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "order",
+                    "type": "int",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "parent_route",
+                    "type": "varchar(255)",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "route",
+                    "type": "varchar(255)",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "icon",
+                    "type": "varchar(255)",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "has_children",
+                    "type": "tinyint(1)",
+                    "nullable": false,
+                    "default": "0",
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "created_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "PRIMARY",
+                    "unique": true,
+                    "columns": [
+                        "id"
+                    ]
+                }
+            ],
+            "foreign_keys": [],
+            "create": "CREATE TABLE `menus` (\n  `id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `order` int NOT NULL,\n  `parent_route` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `route` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `icon` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `has_children` tinyint(1) NOT NULL DEFAULT '0',\n  `created_at` timestamp NULL DEFAULT NULL,\n  `updated_at` timestamp NULL DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "users": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "bigint unsigned",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "auto_increment",
+                    "collation": null
+                },
+                {
+                    "name": "name",
+                    "type": "varchar(255)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "email",
+                    "type": "varchar(255)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "email_verified_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "password",
+                    "type": "varchar(255)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "remember_token",
+                    "type": "varchar(100)",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "active",
+                    "type": "tinyint(1)",
+                    "nullable": false,
+                    "default": "1",
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "created_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "PRIMARY",
+                    "unique": true,
+                    "columns": [
+                        "id"
+                    ]
+                },
+                {
+                    "name": "users_email_unique",
+                    "unique": true,
+                    "columns": [
+                        "email"
+                    ]
+                }
+            ],
+            "foreign_keys": [],
+            "create": "CREATE TABLE `users` (\n  `id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `email_verified_at` timestamp NULL DEFAULT NULL,\n  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `active` tinyint(1) NOT NULL DEFAULT '1',\n  `created_at` timestamp NULL DEFAULT NULL,\n  `updated_at` timestamp NULL DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `users_email_unique` (`email`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "migrations": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "int unsigned",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "auto_increment",
+                    "collation": null
+                },
+                {
+                    "name": "migration",
+                    "type": "varchar(255)",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": "utf8mb4_unicode_ci"
+                },
+                {
+                    "name": "batch",
+                    "type": "int",
+                    "nullable": false,
+                    "default": null,
+                    "extra": "",
+                    "collation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "PRIMARY",
+                    "unique": true,
+                    "columns": [
+                        "id"
+                    ]
+                }
+            ],
+            "foreign_keys": [],
+            "create": "CREATE TABLE `migrations` (\n  `id` int unsigned NOT NULL AUTO_INCREMENT,\n  `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `batch` int NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "migrations_ran": [
+            "2014_12_15_091639_create_modules_table",
+            "2014_12_15_091721_create_permissions_table",
+            "2014_12_15_092126_create_roles_table",
+            "2014_12_15_092707_create_module_permissions_table",
+            "2014_12_15_092743_create_role_module_permissions_table",
+            "2014_12_15_092911_create_user_roles_table",
+            "2015_03_09_175117_create_menu_table",
+            "2016_08_28_183053_create_password_histories_table",
+            "2020_07_02_223053_alter_users_add_active",
+            "2021_06_17_085200_add_names_to_cancerbero"
+        ]
+    }
+}

@@ -1,0 +1,26 @@
+[package]
+name = "csgt-cancerbero"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Role-based access control for CSGT apps: modules, permissions, roles and a route permission middleware."
+repository = "https://github.com/softlogic-gt/cancerbero-rust"
+publish = false
+include = ["src/**", "resources/**", "database/**", "parity/fixtures/schema-final.json", "build.rs", "Cargo.toml", "README.md"]
+
+[dependencies]
+laravel-rust = { version = "0.3", default-features = false, features = ["database"] }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = "1"
+# Cargo resolves optional git dependencies even when the feature is off, and the csgt-menu repository
+# does not exist yet (404), so this is a path dependency until it does. Then: swap it for
+# `git = "https://github.com/softlogic-gt/menu-rust"` and add the [patch] shown in the meta repo's Cargo.toml.
+csgt-menu = { path = "../csgt-menu", optional = true }
+tracing = { version = "0.1", optional = true }
+
+[features]
+# The menu of the roles a user holds, as nodes for `<csgt-layout :menu>`.
+menu = ["dep:csgt-menu", "dep:serde", "dep:tracing"]
+
+[dev-dependencies]
+laravel-rust = { version = "0.3", default-features = false, features = ["minijinja", "database-mysql"] }

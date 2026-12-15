@@ -1,0 +1,64 @@
+{
+    "case": "permission-checks",
+    "upstream": "csgt/cancerbero",
+    "version": "v8.1.0",
+    "php": "8.3.37",
+    "output": {
+        "god_role": 1,
+        "guest": {
+            "can_users_index": false,
+            "can_users_edit": false,
+            "can_sales_index": false,
+            "crud": {
+                "create": false,
+                "update": false,
+                "destroy": false
+            },
+            "is_god": false
+        },
+        "nobody": {
+            "can_users_index": false,
+            "can_users_edit": false,
+            "can_sales_index": false,
+            "crud": {
+                "create": false,
+                "update": false,
+                "destroy": false
+            },
+            "is_god": false
+        },
+        "editor": {
+            "can_users_index": true,
+            "can_users_edit": false,
+            "can_sales_index": false,
+            "crud": {
+                "create": true,
+                "update": false,
+                "destroy": false
+            },
+            "is_god": false
+        },
+        "god": {
+            "can_users_index": false,
+            "can_users_edit": false,
+            "can_sales_index": false,
+            "crud": {
+                "create": false,
+                "update": false,
+                "destroy": false
+            },
+            "is_god": true
+        },
+        "editor_and_reporter": {
+            "can_users_index": true,
+            "can_users_edit": false,
+            "can_sales_index": true,
+            "crud": {
+                "create": true,
+                "update": false,
+                "destroy": false
+            },
+            "is_god": false
+        }
+    }
+}

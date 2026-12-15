@@ -1,0 +1,14 @@
+{
+    "name": "softlogic-gt/cancerbero-rust-parity",
+    "description": "Runs csgt/cancerbero to record the outputs the Rust port must reproduce.",
+    "type": "project",
+    "require": {
+        "php": "^8.3",
+        "csgt/cancerbero": "8.1.0",
+        "orchestra/testbench": "^11.0"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

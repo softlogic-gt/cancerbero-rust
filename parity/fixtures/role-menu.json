@@ -1,0 +1,1136 @@
+{
+    "case": "role-menu",
+    "upstream": "csgt/cancerbero",
+    "version": "v8.1.0",
+    "php": "8.3.37",
+    "output": {
+        "sections": [
+            [
+                "Inicio",
+                "Inicio",
+                "index",
+                1000,
+                "fa fa-home",
+                null,
+                [
+                    "index"
+                ],
+                "index"
+            ],
+            [
+                "Catálogos",
+                "",
+                "catalogs",
+                2000,
+                "fa fa-book",
+                null,
+                [],
+                "index"
+            ],
+            [
+                "Usuarios",
+                "Catálogos - Usuarios",
+                "catalogs.users",
+                100,
+                "fa fa-users",
+                "catalogs",
+                [
+                    "index",
+                    "create",
+                    "store",
+                    "edit",
+                    "update",
+                    "destroy",
+                    "data",
+                    "detail"
+                ],
+                "index"
+            ],
+            [
+                "Roles",
+                "Catálogos - Roles",
+                "catalogs.roles",
+                200,
+                "fa fa-key",
+                "catalogs",
+                [
+                    "index",
+                    "create",
+                    "store",
+                    "edit",
+                    "update",
+                    "destroy",
+                    "data",
+                    "detail"
+                ],
+                "index"
+            ],
+            [
+                "Reportes",
+                "",
+                "reports",
+                3000,
+                "fa fa-chart-bar",
+                null,
+                [],
+                "index"
+            ],
+            [
+                "Ventas",
+                "Reportes - Ventas",
+                "reports.sales",
+                100,
+                "fa fa-money-bill",
+                "reports",
+                [
+                    "index",
+                    "store"
+                ],
+                "index"
+            ],
+            [
+                "Exportar",
+                "Reportes - Exportar",
+                "reports.export",
+                200,
+                null,
+                "reports",
+                [
+                    "index",
+                    "export"
+                ],
+                "export"
+            ],
+            [
+                "Más",
+                "",
+                "reports.more",
+                250,
+                null,
+                "reports",
+                [],
+                "index"
+            ],
+            [
+                "Historial",
+                "Reportes - Historial",
+                "reports.history",
+                10,
+                "fa fa-history",
+                "reports.more",
+                [
+                    "index"
+                ],
+                "index"
+            ],
+            [
+                "Bitácora",
+                "Bitácora",
+                "audit",
+                4000,
+                null,
+                null,
+                [
+                    "index"
+                ],
+                0
+            ]
+        ],
+        "users": {
+            "nobody": {
+                "menu": [],
+                "nodes": {
+                    "catalogs.users.edit": [],
+                    "index.index": [],
+                    "reports.history.index": [],
+                    "dashboard": []
+                }
+            },
+            "god": {
+                "menu": [
+                    {
+                        "name": "Inicio",
+                        "route": "index.index",
+                        "icon": "fa fa-home",
+                        "parent_route": null,
+                        "has_children": 0
+                    },
+                    {
+                        "name": "Catálogos",
+                        "route": "catalogs",
+                        "icon": "fa fa-book",
+                        "parent_route": null,
+                        "has_children": 1
+                    },
+                    {
+                        "name": "Reportes",
+                        "route": "reports",
+                        "icon": "fa fa-chart-bar",
+                        "parent_route": null,
+                        "has_children": 1
+                    },
+                    {
+                        "name": "Usuarios",
+                        "route": "catalogs.users.index",
+                        "icon": "fa fa-users",
+                        "parent_route": "catalogs",
+                        "has_children": 0
+                    },
+                    {
+                        "name": "Roles",
+                        "route": "catalogs.roles.index",
+                        "icon": "fa fa-key",
+                        "parent_route": "catalogs",
+                        "has_children": 0
+                    },
+                    {
+                        "name": "Ventas",
+                        "route": "reports.sales.index",
+                        "icon": "fa fa-money-bill",
+                        "parent_route": "reports",
+                        "has_children": 0
+                    },
+                    {
+                        "name": "Exportar",
+                        "route": "reports.export.export",
+                        "icon": null,
+                        "parent_route": "reports",
+                        "has_children": 0
+                    },
+                    {
+                        "name": "Más",
+                        "route": "reports.more",
+                        "icon": null,
+                        "parent_route": "reports",
+                        "has_children": 1
+                    },
+                    {
+                        "name": "Historial",
+                        "route": "reports.history.index",
+                        "icon": "fa fa-history",
+                        "parent_route": "reports.more",
+                        "has_children": 0
+                    }
+                ],
+                "nodes": {
+                    "catalogs.users.edit": [
+                        {
+                            "label": "Inicio",
+                            "icon": "fa fa-home",
+                            "url": "http://localhost/index/index",
+                            "active": false,
+                            "children": []
+                        },
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": true,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": true,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Roles",
+                                    "icon": "fa fa-key",
+                                    "url": "http://localhost/catalogs/roles/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Reportes",
+                            "icon": "fa fa-chart-bar",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Ventas",
+                                    "icon": "fa fa-money-bill",
+                                    "url": "http://localhost/reports/sales/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Exportar",
+                                    "icon": "",
+                                    "url": "http://localhost/reports/export/export",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Más",
+                                    "icon": "",
+                                    "url": null,
+                                    "active": false,
+                                    "children": [
+                                        {
+                                            "label": "Historial",
+                                            "icon": "fa fa-history",
+                                            "url": "http://localhost/reports/history/index",
+                                            "active": false,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index.index": [
+                        {
+                            "label": "Inicio",
+                            "icon": "fa fa-home",
+                            "url": "http://localhost/index/index",
+                            "active": true,
+                            "children": []
+                        },
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Roles",
+                                    "icon": "fa fa-key",
+                                    "url": "http://localhost/catalogs/roles/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Reportes",
+                            "icon": "fa fa-chart-bar",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Ventas",
+                                    "icon": "fa fa-money-bill",
+                                    "url": "http://localhost/reports/sales/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Exportar",
+                                    "icon": "",
+                                    "url": "http://localhost/reports/export/export",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Más",
+                                    "icon": "",
+                                    "url": null,
+                                    "active": false,
+                                    "children": [
+                                        {
+                                            "label": "Historial",
+                                            "icon": "fa fa-history",
+                                            "url": "http://localhost/reports/history/index",
+                                            "active": false,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "reports.history.index": [
+                        {
+                            "label": "Inicio",
+                            "icon": "fa fa-home",
+                            "url": "http://localhost/index/index",
+                            "active": false,
+                            "children": []
+                        },
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Roles",
+                                    "icon": "fa fa-key",
+                                    "url": "http://localhost/catalogs/roles/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Reportes",
+                            "icon": "fa fa-chart-bar",
+                            "url": null,
+                            "active": true,
+                            "children": [
+                                {
+                                    "label": "Ventas",
+                                    "icon": "fa fa-money-bill",
+                                    "url": "http://localhost/reports/sales/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Exportar",
+                                    "icon": "",
+                                    "url": "http://localhost/reports/export/export",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Más",
+                                    "icon": "",
+                                    "url": null,
+                                    "active": true,
+                                    "children": [
+                                        {
+                                            "label": "Historial",
+                                            "icon": "fa fa-history",
+                                            "url": "http://localhost/reports/history/index",
+                                            "active": true,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "dashboard": [
+                        {
+                            "label": "Inicio",
+                            "icon": "fa fa-home",
+                            "url": "http://localhost/index/index",
+                            "active": false,
+                            "children": []
+                        },
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Roles",
+                                    "icon": "fa fa-key",
+                                    "url": "http://localhost/catalogs/roles/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Reportes",
+                            "icon": "fa fa-chart-bar",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Ventas",
+                                    "icon": "fa fa-money-bill",
+                                    "url": "http://localhost/reports/sales/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Exportar",
+                                    "icon": "",
+                                    "url": "http://localhost/reports/export/export",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Más",
+                                    "icon": "",
+                                    "url": null,
+                                    "active": false,
+                                    "children": [
+                                        {
+                                            "label": "Historial",
+                                            "icon": "fa fa-history",
+                                            "url": "http://localhost/reports/history/index",
+                                            "active": false,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            "editor": {
+                "menu": [
+                    {
+                        "name": "Catálogos",
+                        "route": "catalogs",
+                        "icon": "fa fa-book",
+                        "parent_route": null,
+                        "has_children": 1
+                    },
+                    {
+                        "name": "Usuarios",
+                        "route": "catalogs.users.index",
+                        "icon": "fa fa-users",
+                        "parent_route": "catalogs",
+                        "has_children": 0
+                    }
+                ],
+                "nodes": {
+                    "catalogs.users.edit": [
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": true,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": true,
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ],
+                    "index.index": [
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ],
+                    "reports.history.index": [
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ],
+                    "dashboard": [
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            "reporter": {
+                "menu": [
+                    {
+                        "name": "Reportes",
+                        "route": "reports",
+                        "icon": "fa fa-chart-bar",
+                        "parent_route": null,
+                        "has_children": 1
+                    },
+                    {
+                        "name": "Ventas",
+                        "route": "reports.sales.index",
+                        "icon": "fa fa-money-bill",
+                        "parent_route": "reports",
+                        "has_children": 0
+                    },
+                    {
+                        "name": "Más",
+                        "route": "reports.more",
+                        "icon": null,
+                        "parent_route": "reports",
+                        "has_children": 1
+                    },
+                    {
+                        "name": "Historial",
+                        "route": "reports.history.index",
+                        "icon": "fa fa-history",
+                        "parent_route": "reports.more",
+                        "has_children": 0
+                    }
+                ],
+                "nodes": {
+                    "catalogs.users.edit": [
+                        {
+                            "label": "Reportes",
+                            "icon": "fa fa-chart-bar",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Ventas",
+                                    "icon": "fa fa-money-bill",
+                                    "url": "http://localhost/reports/sales/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Más",
+                                    "icon": "",
+                                    "url": null,
+                                    "active": false,
+                                    "children": [
+                                        {
+                                            "label": "Historial",
+                                            "icon": "fa fa-history",
+                                            "url": "http://localhost/reports/history/index",
+                                            "active": false,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index.index": [
+                        {
+                            "label": "Reportes",
+                            "icon": "fa fa-chart-bar",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Ventas",
+                                    "icon": "fa fa-money-bill",
+                                    "url": "http://localhost/reports/sales/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Más",
+                                    "icon": "",
+                                    "url": null,
+                                    "active": false,
+                                    "children": [
+                                        {
+                                            "label": "Historial",
+                                            "icon": "fa fa-history",
+                                            "url": "http://localhost/reports/history/index",
+                                            "active": false,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "reports.history.index": [
+                        {
+                            "label": "Reportes",
+                            "icon": "fa fa-chart-bar",
+                            "url": null,
+                            "active": true,
+                            "children": [
+                                {
+                                    "label": "Ventas",
+                                    "icon": "fa fa-money-bill",
+                                    "url": "http://localhost/reports/sales/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Más",
+                                    "icon": "",
+                                    "url": null,
+                                    "active": true,
+                                    "children": [
+                                        {
+                                            "label": "Historial",
+                                            "icon": "fa fa-history",
+                                            "url": "http://localhost/reports/history/index",
+                                            "active": true,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "dashboard": [
+                        {
+                            "label": "Reportes",
+                            "icon": "fa fa-chart-bar",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Ventas",
+                                    "icon": "fa fa-money-bill",
+                                    "url": "http://localhost/reports/sales/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Más",
+                                    "icon": "",
+                                    "url": null,
+                                    "active": false,
+                                    "children": [
+                                        {
+                                            "label": "Historial",
+                                            "icon": "fa fa-history",
+                                            "url": "http://localhost/reports/history/index",
+                                            "active": false,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            "editor_and_reporter": {
+                "menu": [
+                    {
+                        "name": "Catálogos",
+                        "route": "catalogs",
+                        "icon": "fa fa-book",
+                        "parent_route": null,
+                        "has_children": 1
+                    },
+                    {
+                        "name": "Reportes",
+                        "route": "reports",
+                        "icon": "fa fa-chart-bar",
+                        "parent_route": null,
+                        "has_children": 1
+                    },
+                    {
+                        "name": "Usuarios",
+                        "route": "catalogs.users.index",
+                        "icon": "fa fa-users",
+                        "parent_route": "catalogs",
+                        "has_children": 0
+                    },
+                    {
+                        "name": "Ventas",
+                        "route": "reports.sales.index",
+                        "icon": "fa fa-money-bill",
+                        "parent_route": "reports",
+                        "has_children": 0
+                    },
+                    {
+                        "name": "Más",
+                        "route": "reports.more",
+                        "icon": null,
+                        "parent_route": "reports",
+                        "has_children": 1
+                    },
+                    {
+                        "name": "Historial",
+                        "route": "reports.history.index",
+                        "icon": "fa fa-history",
+                        "parent_route": "reports.more",
+                        "has_children": 0
+                    }
+                ],
+                "nodes": {
+                    "catalogs.users.edit": [
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": true,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": true,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Reportes",
+                            "icon": "fa fa-chart-bar",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Ventas",
+                                    "icon": "fa fa-money-bill",
+                                    "url": "http://localhost/reports/sales/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Más",
+                                    "icon": "",
+                                    "url": null,
+                                    "active": false,
+                                    "children": [
+                                        {
+                                            "label": "Historial",
+                                            "icon": "fa fa-history",
+                                            "url": "http://localhost/reports/history/index",
+                                            "active": false,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index.index": [
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Reportes",
+                            "icon": "fa fa-chart-bar",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Ventas",
+                                    "icon": "fa fa-money-bill",
+                                    "url": "http://localhost/reports/sales/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Más",
+                                    "icon": "",
+                                    "url": null,
+                                    "active": false,
+                                    "children": [
+                                        {
+                                            "label": "Historial",
+                                            "icon": "fa fa-history",
+                                            "url": "http://localhost/reports/history/index",
+                                            "active": false,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "reports.history.index": [
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Reportes",
+                            "icon": "fa fa-chart-bar",
+                            "url": null,
+                            "active": true,
+                            "children": [
+                                {
+                                    "label": "Ventas",
+                                    "icon": "fa fa-money-bill",
+                                    "url": "http://localhost/reports/sales/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Más",
+                                    "icon": "",
+                                    "url": null,
+                                    "active": true,
+                                    "children": [
+                                        {
+                                            "label": "Historial",
+                                            "icon": "fa fa-history",
+                                            "url": "http://localhost/reports/history/index",
+                                            "active": true,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "dashboard": [
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Reportes",
+                            "icon": "fa fa-chart-bar",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Ventas",
+                                    "icon": "fa fa-money-bill",
+                                    "url": "http://localhost/reports/sales/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Más",
+                                    "icon": "",
+                                    "url": null,
+                                    "active": false,
+                                    "children": [
+                                        {
+                                            "label": "Historial",
+                                            "icon": "fa fa-history",
+                                            "url": "http://localhost/reports/history/index",
+                                            "active": false,
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            "mixed_and_editor": {
+                "menu": [
+                    {
+                        "name": "Inicio",
+                        "route": "index.index",
+                        "icon": "fa fa-home",
+                        "parent_route": null,
+                        "has_children": 0
+                    },
+                    {
+                        "name": "Catálogos",
+                        "route": "catalogs",
+                        "icon": "fa fa-book",
+                        "parent_route": null,
+                        "has_children": 1
+                    },
+                    {
+                        "name": "Usuarios",
+                        "route": "catalogs.users.index",
+                        "icon": "fa fa-users",
+                        "parent_route": "catalogs",
+                        "has_children": 0
+                    },
+                    {
+                        "name": "Roles",
+                        "route": "catalogs.roles.index",
+                        "icon": "fa fa-key",
+                        "parent_route": "catalogs",
+                        "has_children": 0
+                    }
+                ],
+                "nodes": {
+                    "catalogs.users.edit": [
+                        {
+                            "label": "Inicio",
+                            "icon": "fa fa-home",
+                            "url": "http://localhost/index/index",
+                            "active": false,
+                            "children": []
+                        },
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": true,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": true,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Roles",
+                                    "icon": "fa fa-key",
+                                    "url": "http://localhost/catalogs/roles/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ],
+                    "index.index": [
+                        {
+                            "label": "Inicio",
+                            "icon": "fa fa-home",
+                            "url": "http://localhost/index/index",
+                            "active": true,
+                            "children": []
+                        },
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Roles",
+                                    "icon": "fa fa-key",
+                                    "url": "http://localhost/catalogs/roles/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ],
+                    "reports.history.index": [
+                        {
+                            "label": "Inicio",
+                            "icon": "fa fa-home",
+                            "url": "http://localhost/index/index",
+                            "active": false,
+                            "children": []
+                        },
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Roles",
+                                    "icon": "fa fa-key",
+                                    "url": "http://localhost/catalogs/roles/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ],
+                    "dashboard": [
+                        {
+                            "label": "Inicio",
+                            "icon": "fa fa-home",
+                            "url": "http://localhost/index/index",
+                            "active": false,
+                            "children": []
+                        },
+                        {
+                            "label": "Catálogos",
+                            "icon": "fa fa-book",
+                            "url": null,
+                            "active": false,
+                            "children": [
+                                {
+                                    "label": "Usuarios",
+                                    "icon": "fa fa-users",
+                                    "url": "http://localhost/catalogs/users/index",
+                                    "active": false,
+                                    "children": []
+                                },
+                                {
+                                    "label": "Roles",
+                                    "icon": "fa fa-key",
+                                    "url": "http://localhost/catalogs/roles/index",
+                                    "active": false,
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

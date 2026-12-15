@@ -1,0 +1,84 @@
+{
+    "case": "middleware-401",
+    "upstream": "csgt/cancerbero",
+    "version": "v8.1.0",
+    "php": "8.3.37",
+    "output": {
+        "guest": {
+            "catalogs.users.index": {
+                "status": 401,
+                "body": {
+                    "message": " (catalogs.users.index)"
+                }
+            },
+            "catalogs.users.edit": {
+                "status": 401,
+                "body": {
+                    "message": " (catalogs.users.edit)"
+                }
+            },
+            "catalogs.user-roles.index": {
+                "status": 401,
+                "body": {
+                    "message": " (catalogs.user-roles.index)"
+                }
+            },
+            "index.index": {
+                "status": 401,
+                "body": {
+                    "message": " (index.index)"
+                }
+            }
+        },
+        "nobody": {
+            "catalogs.users.index": {
+                "status": 401,
+                "body": {
+                    "message": " (catalogs.users.index)"
+                }
+            },
+            "catalogs.users.edit": {
+                "status": 401,
+                "body": {
+                    "message": " (catalogs.users.edit)"
+                }
+            },
+            "catalogs.user-roles.index": {
+                "status": 401,
+                "body": {
+                    "message": " (catalogs.user-roles.index)"
+                }
+            },
+            "index.index": {
+                "status": 401,
+                "body": {
+                    "message": " (index.index)"
+                }
+            }
+        },
+        "editor": {
+            "catalogs.users.index": {
+                "status": 200,
+                "body": "ok"
+            },
+            "catalogs.users.edit": {
+                "status": 401,
+                "body": {
+                    "message": " (catalogs.users.edit)"
+                }
+            },
+            "catalogs.user-roles.index": {
+                "status": 401,
+                "body": {
+                    "message": " (catalogs.user-roles.index)"
+                }
+            },
+            "index.index": {
+                "status": 401,
+                "body": {
+                    "message": " (index.index)"
+                }
+            }
+        }
+    }
+}
