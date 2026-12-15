@@ -12,10 +12,7 @@ include = ["src/**", "resources/**", "database/**", "parity/fixtures/schema-fina
 laravel-rust = { version = "0.3", default-features = false, features = ["database"] }
 serde = { version = "1", features = ["derive"], optional = true }
 serde_json = "1"
-# Cargo resolves optional git dependencies even when the feature is off, and the csgt-menu repository
-# does not exist yet (404), so this is a path dependency until it does. Then: swap it for
-# `git = "https://github.com/softlogic-gt/menu-rust"` and add the [patch] shown in the meta repo's Cargo.toml.
-csgt-menu = { path = "../csgt-menu", optional = true }
+csgt-menu = { git = "https://github.com/softlogic-gt/menu-rust", branch = "main", optional = true }
 tracing = { version = "0.1", optional = true }
 
 [features]
