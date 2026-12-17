@@ -2,7 +2,7 @@ name: CI
 
 on:
     push:
-        branches: [main]
+        branches: [main, develop]
     pull_request:
 
 permissions:
@@ -61,15 +61,23 @@ jobs:
             - name: Check formatting
               run: cargo fmt --check
 
+            # Dev-dependencies enable a database driver, so build the crate on its own.
+            - name: Build standalone
+              # `--features crud` needs the `main` branch of crud-rust to have content, so it passes after its first PR is merged.
+              run: cargo build && cargo build --features menu && cargo build --features crud
+
             - name: Lint
               run: cargo clippy --all-targets -- -D warnings
 
             - name: Lint with the menu feature
               run: cargo clippy --all-targets --features menu -- -D warnings
 
+            - name: Lint with the crud feature
+              run: cargo clippy --all-targets --features crud -- -D warnings
+
             - name: Test
               if: matrix.toolchain != 'stable'
-              run: cargo test && cargo test --features menu
+              run: cargo test && cargo test --features menu && cargo test --features crud
 
             - uses: taiki-e/install-action@v2
               if: matrix.toolchain == 'stable'
@@ -78,7 +86,7 @@ jobs:
 
             - name: Test with coverage
               if: matrix.toolchain == 'stable'
-              run: cargo llvm-cov --fail-under-lines 80 && cargo llvm-cov --features menu --fail-under-lines 80
+              run: cargo llvm-cov --fail-under-lines 80 && cargo llvm-cov --features menu --fail-under-lines 80 && cargo llvm-cov --features crud --fail-under-lines 80
 
             - name: Audit dependencies
               if: matrix.toolchain == 'stable'

@@ -3,6 +3,8 @@
 pub mod adopt;
 mod cancerbero;
 mod config;
+#[cfg(feature = "crud")]
+mod crud;
 pub mod god;
 #[cfg(feature = "menu")]
 pub mod menu;
@@ -19,6 +21,8 @@ use laravel::foundation::ServiceProvider;
 
 pub use self::cancerbero::{Cancerbero, CrudPermissions};
 pub use self::config::{CancerberoConfig, GodConfig};
+#[cfg(feature = "crud")]
+pub use self::crud::CancerberoPermissions;
 pub use self::menu_cache::invalidate_menus;
 pub use self::name::permission_name;
 pub use self::route::RoutePermission;

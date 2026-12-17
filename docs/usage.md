@@ -68,6 +68,24 @@ pub async fn index(request: Request) -> laravel::Result<View> {
 
 `crud_permissions` checks `<module>.create`, `<module>.update` and `<module>.destroy` only; `edit` and `store` are not included, as in PHP. Guests are never allowed and never god. `Cancerbero::<User>::god_role()` returns the configured role id.
 
+## CRUD screens (feature `crud`)
+
+With `csgt-crud`, enable the feature (`csgt-cancerbero = { git = "...", features = ["crud"] }`) and bind the permissions after `CrudServiceProvider`:
+
+```rust
+use std::sync::Arc;
+use csgt_cancerbero::CancerberoPermissions;
+use csgt_crud::Permissions;
+
+impl ServiceProvider for AppProvider {
+    fn register(&self, app: &mut Registrar) {
+        app.singleton_as(async |_| Ok(Arc::new(CancerberoPermissions::<User>::new()) as Arc<dyn Permissions>));
+    }
+}
+```
+
+A CRUD of module `catalogs.clients` then shows the create, edit and delete buttons from `catalogs.clients.create`, `.update` and `.destroy`, and answers `403` to what the user may not do. The god role may do everything; a guest, nothing. Route access (`index`, `store`, ...) stays with `Acl` ([ADR 0008](decisions/0008-crud-permissions-bridge.md)).
+
 ## Sections and seeders
 
 Describe the application's modules once, as a constant (`Sections.php` in PHP):

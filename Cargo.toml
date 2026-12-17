@@ -12,15 +12,22 @@ include = ["src/**", "resources/**", "database/**", "parity/fixtures/schema-fina
 laravel-rust = { version = "0.3", default-features = false, features = ["database"] }
 serde = { version = "1", features = ["derive"], optional = true }
 serde_json = "1"
-# Cargo resolves optional git dependencies even when the feature is off, and the csgt-menu repository
-# does not exist yet (404), so this is a path dependency until it does. Then: swap it for
-# `git = "https://github.com/softlogic-gt/menu-rust"` and add the [patch] shown in the meta repo's Cargo.toml.
-csgt-menu = { path = "../csgt-menu", optional = true }
+csgt-menu = { git = "https://github.com/softlogic-gt/menu-rust", branch = "main", optional = true }
 tracing = { version = "0.1", optional = true }
+csgt-crud = { git = "https://github.com/softlogic-gt/crud-rust", branch = "main", optional = true }
+# `csgt_crud::Permissions` is an async trait object; the crud crate documents this as the way to implement it.
+async-trait = { version = "0.1", optional = true }
 
 [features]
+default = ["mysql"]
+# The database driver of `laravel-rust`; the crate does not build without one.
+# Apps on another driver depend on this crate with `default-features = false`
+# and enable that driver on `laravel-rust` themselves.
+mysql = ["laravel-rust/database-mysql"]
 # The menu of the roles a user holds, as nodes for `<csgt-layout :menu>`.
 menu = ["dep:csgt-menu", "dep:serde", "dep:tracing"]
+# `CancerberoPermissions`, the `csgt_crud::Permissions` that answers from the roles of the user.
+crud = ["dep:csgt-crud", "dep:async-trait"]
 
 [dev-dependencies]
 laravel-rust = { version = "0.3", default-features = false, features = ["minijinja", "database-mysql"] }

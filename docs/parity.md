@@ -9,7 +9,7 @@ The fixtures in `parity/fixtures/` come from `parity/run.sh`, which installs the
 | PHP | Rust |
 |---|---|
 | `Cancerbero::can($routeName)` | `Cancerbero::<User>::can(&request, permission).await?` |
-| `Cancerbero::crudPermissions($module)` | `Cancerbero::<User>::crud_permissions(&request, module).await?` → `CrudPermissions { create, update, destroy }` |
+| `Cancerbero::crudPermissions($module)` | `Cancerbero::<User>::crud_permissions(&request, module).await?` → `CrudPermissions { create, update, destroy }`; with feature `crud`, `CancerberoPermissions<User>` hands it to `csgt-crud` (god role: all) |
 | `Cancerbero::isGod()` | `Cancerbero::<User>::is_god(&request).await?` |
 | `Cancerbero::godRole()` | `Cancerbero::<User>::god_role()` |
 | `CancerberoMW` (`cancerbero` alias) | `Cancerbero::<User>::new()` as route middleware |
@@ -25,6 +25,7 @@ The fixtures in `parity/fixtures/` come from `parity/run.sh`, which installs the
 | `can`: any role of the user with a `role_module_permissions` row for the name | `can` | `checks::every_user_matches_what_php_answers` | done |
 | `can`: no special case for the god role | `can` | `checks::every_user_matches_what_php_answers`, `middleware::the_god_role_is_not_special_for_routes` | done |
 | `crudPermissions`: `create`, `update`, `destroy` only (`edit`, `store` are not included) | `CrudPermissions` has three fields | `checks::every_user_matches_what_php_answers` | done |
+| `crudPermissions` feeding `setPermissions` of `csgt/crud` | `CancerberoPermissions<U>` (feature `crud`) implements `csgt_crud::Permissions`; god role gets all, which PHP's `crudPermissions` did not | `crud::*` | done ([ADR 0008](decisions/0008-crud-permissions-bridge.md)) |
 | `isGod`: guest is `false`; true when the user has the god role | `is_god` | `checks::every_user_matches_what_php_answers` | done |
 | `godRole()` reads `csgtcancerbero.backdoor_role` (default `1`) | `god_role()` reads `CancerberoConfig` | `checks::the_god_role_is_one_unless_configured`, `checks::the_god_role_is_configurable` | done |
 | `CancerberoMW`: route name is the permission | handler path rule | `permission_name::*`, `middleware::a_user_with_the_grant_gets_through` | changed (routes have no names; [ADR 0002](decisions/0002-permission-names-from-handlers.md)) |

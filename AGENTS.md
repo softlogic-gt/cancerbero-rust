@@ -4,10 +4,10 @@ Role-based access control for CSGT apps: modules, permissions, roles and a route
 
 ## Commands
 
-- Test: `cargo test` and `cargo test --features menu` (both must pass)
-- Lint: `cargo clippy --all-targets -- -D warnings` and again with `--features menu`
+- Test: `cargo test`, `cargo test --features menu` and `cargo test --features crud` (all must pass)
+- Lint: `cargo clippy --all-targets -- -D warnings` and again with `--features menu` and `--features crud`
 - Format: `cargo fmt`
-- Coverage: `cargo llvm-cov --fail-under-lines 80`, also with `--features menu`
+- Coverage: `cargo llvm-cov --fail-under-lines 80`, also with `--features menu` and `--features crud`
 - Dependency audit: `cargo deny check`
 - Regenerate parity fixtures from the PHP package (needs Docker; starts and removes its own MySQL): `parity/run.sh`
 - Tests need MySQL 8: `docker run -d --name csgt-cancerbero-mysql -e MYSQL_ROOT_PASSWORD=password -e MYSQL_DATABASE=laravel -p 33072:3306 mysql:8.4`, then a git-ignored `.env.testing` with `DATABASE_URL=mysql://root:password@127.0.0.1:33072/laravel`. Remove the container when done: `docker rm -f csgt-cancerbero-mysql`.
@@ -26,3 +26,7 @@ Role-based access control for CSGT apps: modules, permissions, roles and a route
 - Write direct, idiomatic Rust: clear domain names, short functions, no speculative abstractions. Comments only for a non-obvious *why*.
 - Keep the crate usable on its own. Integration with another `csgt-*` package goes behind a Cargo feature, and the trait it needs is defined by the package that consumes it.
 - Do not add dependencies without a reason recorded in the change description.
+
+## Branches
+
+Work on `develop`: every commit and push goes there. `main` changes only through a pull request from `develop`; never push to `main`.
