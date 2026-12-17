@@ -5,7 +5,7 @@ description: How to use csgt-cancerbero in a Laravel for Rust application. Role-
 
 # Using csgt-cancerbero
 
-Role-based access control for CSGT apps: modules, permissions, roles and a route permission middleware. MySQL only. Feature `menu` adds the role menu (needs `csgt-menu`).
+Role-based access control for CSGT apps: modules, permissions, roles and a route permission middleware. MySQL only. Feature `menu` adds the role menu (needs `csgt-menu`); feature `crud` binds permissions for `csgt-crud`.
 
 ## Install
 
@@ -74,6 +74,10 @@ pub const SECTIONS: &[Section] = &[
 ## Initial god user
 
 `laravel csgt:god --init` writes `CSGT_GOD_ENABLED`, `CSGT_GOD_EMAIL` (default `sl@<slug of APP_NAME>.com.gt`) and a random `CSGT_GOD_PASSWORD` into `.env` (never printed; `--rotate` replaces it). `seed::god_user()` then creates roles 1 and 2, the user, its role and the god grants, idempotently; `CSGT_GOD_ENABLED=false` makes it inactive (`god::is_active(id)`; login must reject inactive users). Never print or log the password.
+
+## CRUD permissions (feature `crud`)
+
+Bind after `CrudServiceProvider`: `app.singleton_as(async |_| Ok(Arc::new(CancerberoPermissions::<User>::new()) as Arc<dyn csgt_crud::Permissions>));`. A CRUD of module `catalogs.clients` shows and allows `catalogs.clients.create|update|destroy` of the user's roles (`403` otherwise); god role: all; guest: none.
 
 ## Role menu (feature `menu`)
 
